@@ -149,5 +149,9 @@ dmypy.json
 # папки со статикой и медиа
 media/
 static/
+static_dev/
+static-dev/
 
 sent_emails/
+
+html/
