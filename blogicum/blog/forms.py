@@ -1,9 +1,9 @@
 from django import forms
 from django.contrib.auth import get_user_model
 from django.core.exceptions import ValidationError
+from django.utils.timezone import now
 
 from core.constants import MODERATION_ERROR
-
 from .models import Comment, Post
 from .moderation import is_toxic
 
@@ -19,20 +19,17 @@ class UserUpdateForm(forms.ModelForm):
 class PostForm(forms.ModelForm):
     class Meta:
         model = Post
-        fields = (
-            'title',
-            'text',
-            'pub_date',
-            'category',
-            'location',
-            'image',
-        )
+        exclude = ('author', 'is_published')
         widgets = {
             'pub_date': forms.DateTimeInput(
                 format='%Y-%m-%dT%H:%M',
                 attrs={'type': 'datetime-local'},
             ),
         }
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.fields['pub_date'].initial = now
 
 
 class CommentForm(forms.ModelForm):

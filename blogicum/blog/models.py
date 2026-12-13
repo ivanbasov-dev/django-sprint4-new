@@ -6,7 +6,20 @@ from core.constants import CHAR_FIELD_MAX_LENGTH, STR_LENGTH_LIMIT
 User = get_user_model()
 
 
-class IsPublishedCreatedAtAbstract(models.Model):
+class CreatedAtAbstract(models.Model):
+    """Абстрактная модель. Добавляет время создания."""
+
+    created_at = models.DateTimeField(
+        'Добавлено',
+        auto_now_add=True,
+    )
+
+    class Meta:
+        abstract = True
+        ordering = ('created_at',)
+
+
+class IsPublishedCreatedAtAbstract(CreatedAtAbstract):
     """Абстрактная модель. Добавляет флаг публикации и время создания."""
 
     is_published = models.BooleanField(
@@ -14,12 +27,8 @@ class IsPublishedCreatedAtAbstract(models.Model):
         default=True,
         help_text='Снимите галочку, чтобы скрыть публикацию.',
     )
-    created_at = models.DateTimeField(
-        'Добавлено',
-        auto_now_add=True,
-    )
 
-    class Meta:
+    class Meta(CreatedAtAbstract.Meta):
         abstract = True
 
 
@@ -95,6 +104,7 @@ class Post(IsPublishedCreatedAtAbstract):
         'Изображение',
         upload_to='post_images/',
         blank=True,
+        null=True,
     )
 
     class Meta:
@@ -107,7 +117,7 @@ class Post(IsPublishedCreatedAtAbstract):
         return self.title[:STR_LENGTH_LIMIT]
 
 
-class Comment(models.Model):
+class Comment(CreatedAtAbstract):
     post = models.ForeignKey(
         Post,
         on_delete=models.CASCADE,
@@ -119,14 +129,9 @@ class Comment(models.Model):
         verbose_name='Автор комментария',
     )
     text = models.TextField('Текст комментария')
-    created_at = models.DateTimeField(
-        'Добавлено',
-        auto_now_add=True,
-    )
 
-    class Meta:
+    class Meta(CreatedAtAbstract.Meta):
         default_related_name = 'comments'
-        ordering = ('created_at',)
         verbose_name = 'комментарий'
         verbose_name_plural = 'Комментарии'
 

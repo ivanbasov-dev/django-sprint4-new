@@ -5,9 +5,21 @@ from . import views
 app_name = 'blog'
 
 urlpatterns = [
-    path('', views.index, name='index'),
-    path('posts/create/', views.create_post, name='create_post'),
-    path('posts/<int:post_id>/', views.post_detail, name='post_detail'),
+    path(
+        '',
+        views.index,
+        name='index',
+    ),
+    path(
+        'posts/create/',
+        views.create_post,
+        name='create_post',
+    ),
+    path(
+        'posts/<int:post_id>/',
+        views.post_detail,
+        name='post_detail',
+    ),
     path(
         'posts/<int:post_id>/edit/',
         views.PostUpdateView.as_view(),
@@ -20,7 +32,7 @@ urlpatterns = [
     ),
     path(
         'posts/<int:post_id>/comment/',
-        views.add_comment,
+        views.CommentCreateView.as_view(),
         name='add_comment',
     ),
     path(
@@ -38,6 +50,14 @@ urlpatterns = [
         views.category_posts,
         name='category_posts',
     ),
-    path('profile/edit/', views.edit_profile, name='edit_profile'),
-    path('profile/<str:username>/', views.profile, name='profile'),
+    path(
+        'profile/edit/',
+        views.edit_profile,
+        name='edit_profile',
+    ),
+    path(
+        'profile/<str:username>/',
+        views.profile,
+        name='profile',
+    ),
 ]

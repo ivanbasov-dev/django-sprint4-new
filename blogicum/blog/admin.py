@@ -4,6 +4,7 @@ from django.contrib.auth.admin import UserAdmin as BaseUserAdmin
 from django.contrib.auth.models import Group
 from django.urls import reverse
 from django.utils.html import format_html
+from django.utils.safestring import mark_safe
 
 from .models import Category, Comment, Location, Post
 
@@ -47,6 +48,7 @@ class PostAdmin(admin.ModelAdmin):
         'location_link',
         'pub_date',
         'is_published',
+        'image_preview',
     )
     list_display_links = ('title', 'pub_date')
     search_fields = ('title', 'text')
@@ -63,6 +65,12 @@ class PostAdmin(admin.ModelAdmin):
     @admin.display(description='Местоположение', ordering='location__name')
     def location_link(self, obj):
         return get_admin_link(obj.location)
+
+    @admin.display(description='Изображение')
+    def image_preview(self, obj):
+        if not obj.image:
+            return None
+        return mark_safe(f'<img src="{obj.image.url}" width="80" height="60">')
 
 
 @admin.register(User)
