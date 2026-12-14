@@ -50,12 +50,12 @@ def category_posts(request, category_slug):
 
 def profile(request, username):
     profile_user = get_object_or_404(User, username=username)
-    post_list = profile_user.posts.all()
+    post_list = annotate_posts(profile_user.posts.all())
     if profile_user != request.user:
         post_list = filter_published_posts(post_list)
     return render(request, 'blog/profile.html', {
         'profile': profile_user,
-        'page_obj': paginate_queryset(request, annotate_posts(post_list)),
+        'page_obj': paginate_queryset(request, post_list),
     })
 
 
@@ -83,7 +83,10 @@ class PostUpdateView(PostMixin, UpdateView):
     form_class = PostForm
 
     def get_success_url(self):
-        return reverse('blog:post_detail', kwargs={'post_id': self.object.pk})
+        return reverse(
+            'blog:post_detail',
+            kwargs={self.pk_url_kwarg: self.kwargs[self.pk_url_kwarg]},
+        )
 
 
 class PostDeleteView(PostMixin, DeleteView):

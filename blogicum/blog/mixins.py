@@ -19,11 +19,9 @@ class PostMixin(OnlyAuthorMixin, LoginRequiredMixin):
     pk_url_kwarg = 'post_id'
 
     def handle_no_permission(self):
-        if self.request.user.is_authenticated:
-            return redirect(
-                'blog:post_detail', post_id=self.kwargs['post_id']
-            )
-        return super().handle_no_permission()
+        return redirect(
+            'blog:post_detail', post_id=self.kwargs[self.pk_url_kwarg]
+        )
 
     def get_success_url(self):
         return reverse(
@@ -39,9 +37,6 @@ class CommentMixin(LoginRequiredMixin):
     model = Comment
     template_name = 'blog/comment.html'
     pk_url_kwarg = 'comment_id'
-
-    def get_queryset(self):
-        return Comment.objects.filter(post_id=self.kwargs['post_id'])
 
     def get_success_url(self):
         return reverse(
