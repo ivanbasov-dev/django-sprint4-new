@@ -1,6 +1,10 @@
 {% extends "base.html" %}
 {% block title %}Ошибка CSRF токена{% endblock %}
 {% block content %}
-  <h1>Ошибка CSRF токена. 403</h1>
-  <a href="{% url 'blog:index' %}">Вернуться на главную</a>
+  <div class="error-page">
+    <div class="error-code">403</div>
+    <h1>Ошибка CSRF токена</h1>
+    <p>Запрос отклонён из соображений безопасности. Попробуйте обновить страницу и повторить действие.</p>
+    <a href="{% url 'blog:index' %}" class="btn btn-accent">На главную</a>
+  </div>
 {% endblock %}
