@@ -1,37 +1,31 @@
 {% extends "base.html" %}
 {% load django_bootstrap5 %}
 {% block title %}
-  {% if '/edit_comment/' in request.path %}
-    Редактирование комментария
-  {% else %}
-    Удаление комментария
-  {% endif %}
+  {% if '/edit_comment/' in request.path %}Редактирование комментария{% else %}Удаление комментария{% endif %}
 {% endblock %}
 {% block content %}
   {% if user.is_authenticated %}
-    <div class="col d-flex justify-content-center">
-      <div class="card" style="width: 40rem;">
-        <div class="card-header">
+    <div class="form-card">
+      <div class="form-card-header">
+        {% if '/edit_comment/' in request.path %}Редактирование комментария{% else %}Удаление комментария{% endif %}
+      </div>
+      <div class="form-card-body">
+        <form method="post"
           {% if '/edit_comment/' in request.path %}
-            Редактирование комментария
+            action="{% url 'blog:edit_comment' comment.post_id comment.id %}"
+          {% endif %}>
+          {% csrf_token %}
+          {% if not '/delete_comment/' in request.path %}
+            {% bootstrap_form form %}
           {% else %}
-            Удаление комментария
+            <p class="mb-4">{{ comment.text }}</p>
           {% endif %}
-        </div>
-        <div class="card-body">
-          <form method="post"
-            {% if '/edit_comment/' in request.path %}
-              action="{% url 'blog:edit_comment' comment.post_id comment.id %}"
-            {% endif %}>
-            {% csrf_token %}
-            {% if not '/delete_comment/' in request.path %}
-              {% bootstrap_form form %}
-            {% else %}
-              <p>{{ comment.text }}</p>
-            {% endif %}
-            {% bootstrap_button button_type="submit" content="Отправить" %}
-          </form>
-        </div>
+          {% if '/delete_comment/' in request.path %}
+            {% bootstrap_button button_type="submit" content="Удалить" extra_classes="btn-danger" %}
+          {% else %}
+            {% bootstrap_button button_type="submit" content="Отправить" extra_classes="btn-accent" %}
+          {% endif %}
+        </form>
       </div>
     </div>
   {% endif %}

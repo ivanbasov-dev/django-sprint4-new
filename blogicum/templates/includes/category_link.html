@@ -1,3 +1,1 @@
-<a class="text-muted" href="{% url 'blog:category_posts' post.category.slug %}">
-  {{ post.category.title }}
-</a>
+<a class="category-link" href="{% url 'blog:category_posts' post.category.slug %}">{{ post.category.title }}</a>
