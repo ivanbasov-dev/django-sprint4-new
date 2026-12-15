@@ -96,6 +96,16 @@ a:hover, a:focus { color: var(--color-accent-hover); }
 
 .navbar { padding: 0.85rem 0; }
 
+.navbar-nav {
+  list-style: none;
+  padding-left: 0;
+  margin-bottom: 0;
+}
+
+.navbar-nav .nav-item {
+  list-style: none;
+}
+
 .navbar-brand {
   font-weight: 700;
   font-size: 1.4rem;
@@ -126,8 +136,35 @@ a:hover, a:focus { color: var(--color-accent-hover); }
   font-weight: 600;
 }
 
-.navbar-toggler { border-color: var(--color-border); }
+.navbar-toggler {
+  border-color: var(--color-border);
+  padding: 0.35rem 0.6rem;
+}
 .navbar-toggler:focus { box-shadow: 0 0 0 0.2rem var(--color-accent-soft); }
+
+.navbar-toggler-icon {
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba(168, 162, 158, 0.9)' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+}
+
+@media (max-width: 991.98px) {
+  .navbar-collapse {
+    padding-top: 0.75rem;
+  }
+  .navbar-nav {
+    gap: 0.25rem;
+  }
+  .navbar-nav .nav-link {
+    padding: 0.6rem 0.75rem !important;
+  }
+  .d-flex.flex-wrap.gap-2 {
+    margin-top: 0.75rem;
+    flex-direction: column;
+    align-items: stretch !important;
+  }
+  .d-flex.flex-wrap.gap-2 .btn {
+    width: 100%;
+  }
+}
 
 .btn-accent, .btn-ghost, .btn-danger {
   font-weight: 500;
