@@ -1,14 +1,14 @@
 {% extends "base.html" %}
+{% block title %}Вы вышли из системы{% endblock %}
 {% block content %}
-  <div class="col d-flex justify-content-center">
-    <div class="card" style="width: 40rem;">
-      <div class="card-header">
-        Вы вышли из системы!
-      </div>
-      <div class="card-body">
-        <p><a href="{% url 'login' %}">Войти снова</a></p>
-        <p><a href="{% url 'blog:index' %}">На главную</a></p>
-      </div>
+  <div class="form-card">
+    <div class="form-card-header">Вы вышли из системы</div>
+    <div class="form-card-body text-center">
+      <p>Вы успешно вышли из аккаунта.</p>
+      <p class="mb-0">
+        <a href="{% url 'login' %}" class="btn btn-accent">Войти снова</a>
+        <a href="{% url 'blog:index' %}" class="btn btn-ghost ms-2">На главную</a>
+      </p>
     </div>
   </div>
 {% endblock %}
